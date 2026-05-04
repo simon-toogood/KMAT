@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Babylon.js Starter</title>
+
+  <!-- Babylon.js CDN -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/gui/babylon.gui.min.js"></script>
+
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+  <div id="app">
+    <div id="panel">
+      <h2>Kerbal Mission Analysis Tool</h2>
+        <label for="focusSelect">Focus:</label>
+        <select id="focusSelect">
+            <option value="Kerbol">Kerbol</option>
+
+            <option value="Moho">Moho</option>
+
+            <option value="Eve">Eve</option>
+            <option value="Gilly">└─ Gilly</option>
+
+            <option value="Kerbin">Kerbin</option>
+            <option value="Mun">└─ Mun</option>
+            <option value="Minmus">└─ Minmus</option>
+
+            <option value="Duna">Duna</option>
+            <option value="Ike">└─ Ike</option>
+
+            <option value="Jool">Jool</option>
+            <option value="Laythe">└─ Laythe</option>
+            <option value="Vall">└─ Vall</option>
+            <option value="Tylo">└─ Tylo</option>
+            <option value="Bop">└─ Bop</option>
+            <option value="Pol">└─ Pol</option>
+
+            <option value="Eeloo">Eeloo</option>
+        </select>
+        
+        <button onclick="openPopup()">Add Spacecraft</button>
+        <div class="overlay" id="overlay">
+          <div class="popup">
+            <span class="close" onclick="closePopup()">✖</span>
+            <label for="new_parent">Orbiting </label>
+            <select id="new_parent">
+              <option value="Kerbol">Kerbol</option>
+
+              <option value="Moho">Moho</option>
+
+              <option value="Eve">Eve</option>
+              <option value="Gilly">└─ Gilly</option>
+
+              <option value="Kerbin">Kerbin</option>
+              <option value="Mun">└─ Mun</option>
+              <option value="Minmus">└─ Minmus</option>
+
+              <option value="Duna">Duna</option>
+              <option value="Ike">└─ Ike</option>
+
+              <option value="Jool">Jool</option>
+              <option value="Laythe">└─ Laythe</option>
+              <option value="Vall">└─ Vall</option>
+              <option value="Tylo">└─ Tylo</option>
+              <option value="Bop">└─ Bop</option>
+              <option value="Pol">└─ Pol</option>
+
+              <option value="Eeloo">Eeloo</option>
+            </select>
+            <input type="number" id="new_a" placeholder="Semi-major Axis (m)">
+            <input type="number" id="new_e" placeholder="Eccentricity">
+            <input type="number" id="new_i" placeholder="Inclination (deg)">
+            <input type="number" id="new_o" placeholder="Longitude of Ascending Node (deg)">
+            <input type="number" id="new_w" placeholder="Argument of Periapsis (deg)">
+            <input type="number" id="new_M" placeholder="Mean Anomaly at t=0 (sec)">
+            <button onclick="submitForm()">Add Spacecraft</button>
+          </div>
+        </div>
+    </div>
+
+    <canvas id="renderCanvas"></canvas>
+  </div>
+
+  <script type="module" src="main.js"></script>
+  <script src="ui.js"></script>
+
+</body>
+
+</html>
